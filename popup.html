@@ -35,6 +35,16 @@
     <!-- Status message -->
     <div id="status" class="status hidden"></div>
 
+    <!-- Push confirmation (when remote has extras that will be removed) -->
+    <div id="confirm-panel" class="panel hidden">
+      <h2>Will be removed from Gist:</h2>
+      <div id="confirm-list" class="ext-list"></div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button id="btn-confirm-push" class="btn warn">Confirm Push</button>
+        <button id="btn-cancel-push" class="btn">Cancel</button>
+      </div>
+    </div>
+
     <!-- Missing extensions (after pull) -->
     <div id="missing-panel" class="panel hidden">
       <h2>Missing Extensions <span id="missing-count"></span></h2>

@@ -80,6 +80,8 @@ input:focus { outline: none; border-color: #7c6ff7; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 .btn.primary { background: #7c6ff7; border-color: #7c6ff7; color: #fff; }
 .btn.primary:hover { background: #6b5de6; }
+.btn.warn { background: #c04040; border-color: #c04040; color: #fff; }
+.btn.warn:hover { background: #a03030; }
 
 .status {
   padding: 6px 10px;

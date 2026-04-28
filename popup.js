@@ -112,29 +112,51 @@ function renderExtList(container, exts, opts = {}) {
   }
 }
 
+async function forcePush(exts) {
+  const payload = {
+    description: "Extension Sync - browser extensions list",
+    public: false,
+    files: { [GIST_FILENAME]: { content: JSON.stringify(exts, null, 2) } },
+  };
+
+  if (state.gistId) {
+    await gistRequest("PATCH", state.gistId, payload);
+    setStatus(`Updated gist (${exts.length} extensions).`, "ok");
+  } else {
+    const gist = await gistRequest("POST", "", payload);
+    state.gistId = gist.id;
+    await chrome.storage.local.set({ [STORE_KEYS.gistId]: gist.id });
+    $("#input-gist-id").value = gist.id;
+    setStatus(`Created gist (${exts.length} extensions). ID saved.`, "ok");
+  }
+}
+
 async function pushToGist() {
   if (!ensureToken()) return;
   const btn = $("#btn-push");
   btn.disabled = true;
   try {
     const exts = await getLocalExtensions();
-    const payload = {
-      description: "Extension Sync - browser extensions list",
-      public: false,
-      files: { [GIST_FILENAME]: { content: JSON.stringify(exts, null, 2) } },
-    };
 
-    let gist;
     if (state.gistId) {
-      gist = await gistRequest("PATCH", state.gistId, payload);
-      setStatus(`Updated gist (${exts.length} extensions).`, "ok");
-    } else {
-      gist = await gistRequest("POST", "", payload);
-      state.gistId = gist.id;
-      await chrome.storage.local.set({ [STORE_KEYS.gistId]: gist.id });
-      $("#input-gist-id").value = gist.id;
-      setStatus(`Created gist (${exts.length} extensions). ID saved.`, "ok");
+      const gist = await gistRequest("GET", state.gistId);
+      const file = gist.files[GIST_FILENAME];
+      if (file) {
+        const remoteExts = JSON.parse(file.content);
+        const localIds = new Set(exts.map((e) => e.id));
+        const willRemove = remoteExts.filter((e) => !localIds.has(e.id));
+
+        if (willRemove.length > 0) {
+          renderExtList($("#confirm-list"), willRemove, { badge: "missing" });
+          show($("#confirm-panel"));
+          state.pendingPush = exts;
+          btn.disabled = false;
+          return;
+        }
+      }
     }
+
+    await forcePush(exts);
   } catch (err) {
     setStatus(`Push failed: ${err.message}`, "err");
   } finally {
@@ -204,6 +226,27 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#btn-save-settings").addEventListener("click", saveSettings);
   $("#btn-push").addEventListener("click", pushToGist);
   $("#btn-pull").addEventListener("click", pullFromGist);
+
+  $("#btn-confirm-push").addEventListener("click", async () => {
+    hide($("#confirm-panel"));
+    if (!state.pendingPush) return;
+    const btn = $("#btn-push");
+    btn.disabled = true;
+    try {
+      await forcePush(state.pendingPush);
+    } catch (err) {
+      setStatus(`Push failed: ${err.message}`, "err");
+    } finally {
+      state.pendingPush = null;
+      btn.disabled = false;
+    }
+  });
+
+  $("#btn-cancel-push").addEventListener("click", () => {
+    hide($("#confirm-panel"));
+    state.pendingPush = null;
+    setStatus("Push cancelled.", "info");
+  });
 
   if (!state.token) show($("#settings-panel"));
 });
