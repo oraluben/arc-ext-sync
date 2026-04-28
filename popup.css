@@ -1,0 +1,141 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 400px;
+  max-height: 560px;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: #e0e0e0;
+  background: #1e1e2e;
+}
+
+#app { padding: 12px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+h1 { font-size: 15px; font-weight: 600; }
+h2 { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #ccc; }
+h2 span { font-weight: 400; color: #888; }
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+.icon-btn:hover { background: #333; color: #fff; }
+
+label {
+  display: block;
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 3px;
+  margin-top: 8px;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #2a2a3c;
+  color: #e0e0e0;
+  font-size: 12px;
+  font-family: monospace;
+}
+input:focus { outline: none; border-color: #7c6ff7; }
+
+.hint { font-size: 11px; color: #777; margin-top: 4px; }
+.hint a { color: #7c6ff7; }
+.hint code { background: #333; padding: 1px 4px; border-radius: 2px; font-size: 11px; }
+
+.panel { margin-bottom: 10px; }
+.hidden { display: none !important; }
+
+.btn-row { display: flex; gap: 8px; }
+
+.btn {
+  flex: 1;
+  padding: 7px 0;
+  border: 1px solid #444;
+  border-radius: 5px;
+  background: #2a2a3c;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn:hover { background: #333; color: #fff; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.primary { background: #7c6ff7; border-color: #7c6ff7; color: #fff; }
+.btn.primary:hover { background: #6b5de6; }
+
+.status {
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.status.ok { background: #1a3a2a; color: #6fcf97; }
+.status.err { background: #3a1a1a; color: #f07070; }
+.status.info { background: #1a2a3a; color: #6fa8cf; }
+
+.ext-list { display: flex; flex-direction: column; gap: 4px; }
+
+.ext-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #262636;
+}
+.ext-item:hover { background: #2e2e42; }
+
+.ext-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.ext-name {
+  flex: 1;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ext-version { font-size: 10px; color: #777; flex-shrink: 0; }
+
+.ext-action {
+  font-size: 11px;
+  color: #7c6ff7;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.ext-action:hover { background: #7c6ff722; }
+
+.ext-disabled { opacity: .5; }
+.ext-badge {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.ext-badge.missing { background: #3a2a1a; color: #f0a050; }
+.ext-badge.extra { background: #1a2a3a; color: #50a0f0; }

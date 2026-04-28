@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Sync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <div class="header">
+      <h1>Extension Sync</h1>
+      <button id="btn-settings" class="icon-btn" title="Settings">⚙</button>
+    </div>
+
+    <!-- Settings panel (hidden by default) -->
+    <div id="settings-panel" class="panel hidden">
+      <label for="input-token">GitHub Personal Access Token</label>
+      <input type="password" id="input-token" placeholder="ghp_xxxxxxxxxxxx" spellcheck="false">
+      <p class="hint">Needs <code>gist</code> scope only. <a href="https://github.com/settings/tokens/new?scopes=gist&description=ExtensionSync" target="_blank">Create one</a></p>
+      <label for="input-gist-id">Gist ID (leave empty to auto-create)</label>
+      <input type="text" id="input-gist-id" placeholder="optional - paste existing gist id" spellcheck="false">
+      <button id="btn-save-settings" class="btn primary">Save</button>
+    </div>
+
+    <!-- Action buttons -->
+    <div id="actions-panel" class="panel">
+      <div class="btn-row">
+        <button id="btn-push" class="btn primary" title="Push local extensions to Gist">⬆ Push to Gist</button>
+        <button id="btn-pull" class="btn" title="Pull from Gist and show diff">⬇ Pull from Gist</button>
+      </div>
+    </div>
+
+    <!-- Status message -->
+    <div id="status" class="status hidden"></div>
+
+    <!-- Missing extensions (after pull) -->
+    <div id="missing-panel" class="panel hidden">
+      <h2>Missing Extensions <span id="missing-count"></span></h2>
+      <div id="missing-list" class="ext-list"></div>
+    </div>
+
+    <!-- Extra local extensions (not in gist) -->
+    <div id="extra-panel" class="panel hidden">
+      <h2>Only on this device <span id="extra-count"></span></h2>
+      <div id="extra-list" class="ext-list"></div>
+    </div>
+
+    <!-- All local extensions -->
+    <div id="local-panel" class="panel">
+      <h2>Installed Extensions <span id="local-count"></span></h2>
+      <div id="local-list" class="ext-list"></div>
+    </div>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
